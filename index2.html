@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebGIS Thai Nguyen</title>
+
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet"
+          href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+
+    <style>
+        html, body {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+        }
+
+        #map {
+            width: 100%;
+            height: 100vh;
+        }
+
+        .title {
+            position: absolute;
+            top: 10px;
+            left: 60px;
+            z-index: 1000;
+            background: white;
+            padding: 10px 15px;
+            border-radius: 8px;
+            font-family: Arial, sans-serif;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="title">
+    <b>WebGIS Thái Nguyên</b><br>
+    GeoServer + GitHub
+</div>
+
+<div id="map"></div>
+
+<!-- Leaflet JS -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script>
+
+    // ==========================
+    // KHỞI TẠO BẢN ĐỒ
+    // ==========================
+    var map = L.map('map').setView([21.6, 105.8], 10);
+
+    // ==========================
+    // BẢN ĐỒ NỀN
+    // ==========================
+    var osm = L.tileLayer(
+        'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
+        {
+            attribution: '&copy; OpenStreetMap contributors'
+        }
+    ).addTo(map);
+
+    // ==========================
+    // GEOSERVER URL
+    // ==========================
+    var geoserverUrl =
+        'http://117.5.146.240:8080/geoserver/thainguyen/wms';
+
+    // ==========================
+    // RANH GIỚI XÃ
+    // ==========================
+    var ranhgioixa = L.tileLayer.wms(
+        geoserverUrl,
+        {
+            layers: 'thainguyen:RanhGioiXa_2025',
+            format: 'image/png',
+            transparent: true
+        }
+    ).addTo(map);
+
+    // ==========================
+    // CÂY LÚA
+    // ==========================
+    var caylua = L.tileLayer.wms(
+        geoserverUrl,
+        {
+            layers: 'thainguyen:CayLua',
+            format: 'image/png',
+            transparent: true
+        }
+    );
+
+    // ==========================
+    // CÂY LÂU NĂM
+    // ==========================
+    var caylaunam = L.tileLayer.wms(
+        geoserverUrl,
+        {
+            layers: 'thainguyen:CayLauNam',
+            format: 'image/png',
+            transparent: true
+        }
+    );
+
+    // ==========================
+    // BÃI THẢI MỎ LỘ THIÊN
+    // ==========================
+    var baithai = L.tileLayer.wms(
+        geoserverUrl,
+        {
+            layers: 'thainguyen:BaiThai_MoLoThien',
+            format: 'image/png',
+            transparent: true
+        }
+    );
+
+    // ==========================
+    // HỒ QUẶNG ĐUÔI
+    // ==========================
+    var hoquangduoi = L.tileLayer.wms(
+        geoserverUrl,
+        {
+            layers: 'thainguyen:HoQuangDuoi',
+            format: 'image/png',
+            transparent: true
+        }
+    );
+
+    // ==========================
+    // IPI NÚI HỒNG
+    // ==========================
+    var ipinuihong = L.tileLayer.wms(
+        geoserverUrl,
+        {
+            layers: 'thainguyen:IPI_NuiHong',
+            format: 'image/png',
+            transparent: true
+        }
+    );
+
+    // ==========================
+    // IPI NÚI PHÁO KHÁNH HÒA
+    // ==========================
+    var ipinuiphao = L.tileLayer.wms(
+        geoserverUrl,
+        {
+            layers: 'thainguyen:IPI_NuiPhao-KhanhHoa',
+            format: 'image/png',
+            transparent: true
+        }
+    );
+
+    // ==========================
+    // IPI TIÊN BỘ TRẠI CÂU
+    // ==========================
+    var ipitienbo = L.tileLayer.wms(
+        geoserverUrl,
+        {
+            layers: 'thainguyen:IPI_TienBo-TraiCau',
+            format: 'image/png',
+            transparent: true
+        }
+    );
+
+    // ==========================
+    // DANH SÁCH LAYER
+    // ==========================
+    var overlayMaps = {
+        "Ranh Gioi Xa 2025": ranhgioixa,
+        "Cay Lua": caylua,
+        "Cay Lau Nam": caylaunam,
+        "Bai Thai Mo Lo Thien": baithai,
+        "Ho Quang Duoi": hoquangduoi,
+        "IPI Nui Hong": ipinuihong,
+        "IPI Nui Phao Khanh Hoa": ipinuiphao,
+        "IPI Tien Bo Trai Cau": ipitienbo
+    };
+
+    // ==========================
+    // CONTROL LAYER
+    // ==========================
+    L.control.layers(
+        {
+            "OpenStreetMap": osm
+        },
+        overlayMaps
+    ).addTo(map);
+
+</script>
+
+</body>
+</html>
